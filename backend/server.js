@@ -117,6 +117,12 @@ app.delete('/api/appointments/:id', async (req, res) => {
   res.json({ message: 'Deleted successfully' });
 });
 
-app.listen(PORT, () => {
-  console.log(`Server running on http://localhost:${PORT}`);
-});
+// Server Config for Vercel or Local
+if (process.env.NODE_ENV !== 'production') {
+  app.listen(PORT, () => {
+    console.log(`Server running on http://localhost:${PORT}`);
+  });
+}
+
+// Export the Express API for Vercel Serverless
+module.exports = app;

@@ -20,7 +20,7 @@ export default function AdminDashboard() {
   const fetchData = async () => {
     setLoading(true);
     try {
-      const res = await axios.get('http://localhost:5000/api/appointments');
+      const res = await axios.get('/api/appointments');
       setAppointments(res.data);
     } catch (err) {
       console.error(err);
@@ -31,7 +31,7 @@ export default function AdminDashboard() {
 
   const handleStatusChange = async (id, newStatus) => {
     try {
-      await axios.patch(`http://localhost:5000/api/appointments/${id}`, { status: newStatus });
+      await axios.patch(`/api/appointments/${id}`, { status: newStatus });
       fetchData(); // Reload data to show updated status
     } catch (err) {
       console.error("Failed to update status", err);
@@ -41,7 +41,7 @@ export default function AdminDashboard() {
   const handleDelete = async (id) => {
     if (window.confirm("Are you sure you want to delete this appointment?")) {
       try {
-        await axios.delete(`http://localhost:5000/api/appointments/${id}`);
+        await axios.delete(`/api/appointments/${id}`);
         fetchData(); // Reload data
       } catch (err) {
         console.error("Failed to delete", err);

@@ -11,7 +11,7 @@ export default function PublicBooking() {
   const onSubmit = async (data) => {
     setStatus('loading');
     try {
-      await axios.post('http://localhost:5000/api/appointments', data);
+      await axios.post('/api/appointments', data);
       setStatus('success');
       reset();
       setTimeout(() => setStatus('idle'), 4000);
