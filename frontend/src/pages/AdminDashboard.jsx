@@ -1,5 +1,5 @@
 import React, { useState, useEffect } from 'react';
-import { Calendar, Users, Phone, Search, Bell, Menu, Activity, Plus, Clock, Mail } from 'lucide-react';
+import { Calendar, Users, Phone, Search, Bell, Menu, Activity, Plus, Clock, Mail, X } from 'lucide-react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { Link } from 'react-router-dom';
 import axios from 'axios';
@@ -9,6 +9,7 @@ export default function AdminDashboard() {
   const [loading, setLoading] = useState(true);
   const [activeTab, setActiveTab] = useState('dashboard');
   const [showNotifications, setShowNotifications] = useState(false);
+  const [isSidebarOpen, setIsSidebarOpen] = useState(false);
 
   // Compute unread/pending notifications
   const upcomingNotifications = appointments.filter(a => a.status === 'Pending');
@@ -196,30 +197,50 @@ export default function AdminDashboard() {
   };
 
   return (
-    <div className="min-h-screen bg-darknavy text-cream/90 flex flex-col md:flex-row font-sans selection:bg-indigo-500/30">
+    <div className="min-h-screen bg-darknavy text-cream/90 flex flex-col md:flex-row font-sans selection:bg-indigo-500/30 overflow-hidden">
+
+      {/* Mobile Sidebar Overlay */}
+      {isSidebarOpen && (
+        <div 
+          className="fixed inset-0 bg-darknavy/80 backdrop-blur-sm z-40 md:hidden"
+          onClick={() => setIsSidebarOpen(false)}
+        ></div>
+      )}
 
       {/* Sidebar */}
-      <aside className="w-full md:w-72 bg-darknavy/40 border-r border-lightblue/10 backdrop-blur-xl flex-shrink-0 relative overflow-hidden hidden md:flex md:flex-col">
+      <aside className={`fixed inset-y-0 left-0 z-50 md:relative w-72 bg-darknavy border-r border-lightblue/10 backdrop-blur-xl flex-shrink-0 overflow-hidden flex flex-col transition-transform duration-300 ease-in-out ${isSidebarOpen ? 'translate-x-0' : '-translate-x-full md:translate-x-0'}`}>
         <div className="absolute top-0 left-0 w-full h-32 bg-indigo-500/10 blur-[50px] pointer-events-none"></div>
-        <div className="p-8 relative">
+        <div className="p-8 relative flex items-center justify-between">
           <h2 className="text-2xl font-black text-transparent bg-clip-text bg-gradient-to-r from-lightblue to-mutedblue flex items-center gap-3 tracking-tight">
             <div className="w-8 h-8 rounded-lg bg-gradient-to-br from-mutedblue to-lightblue flex items-center justify-center shadow-lg shadow-lightblue/20">
               <Activity className="w-5 h-5 text-cream" />
             </div>
             AppointMate
           </h2>
+          <button onClick={() => setIsSidebarOpen(false)} className="md:hidden text-lightblue hover:text-cream">
+            <X size={24} />
+          </button>
         </div>
 
         <nav className="flex-1 px-4 space-y-2 mt-4 relative z-10">
-          <button onClick={() => setActiveTab('dashboard')} className={`w-full flex items-center gap-3 px-5 py-3.5 rounded-xl font-medium transition-all group ${activeTab === 'dashboard' ? 'bg-indigo-500/10 border border-indigo-500/20 text-indigo-400' : 'hover:bg-mutedblue/50 text-lightblue hover:text-cream/90'}`}>
+          <button 
+            onClick={() => { setActiveTab('dashboard'); setIsSidebarOpen(false); }} 
+            className={`w-full flex items-center gap-3 px-5 py-3.5 rounded-xl font-medium transition-all group ${activeTab === 'dashboard' ? 'bg-indigo-500/10 border border-indigo-500/20 text-indigo-400' : 'hover:bg-mutedblue/50 text-lightblue hover:text-cream/90'}`}
+          >
             <Calendar className={`w-5 h-5 transition-transform ${activeTab === 'dashboard' ? 'scale-110' : 'group-hover:scale-110'}`} />
             Dashboard Overview
           </button>
-          <button onClick={() => setActiveTab('leads')} className={`w-full flex items-center gap-3 px-5 py-3.5 rounded-xl font-medium transition-all group ${activeTab === 'leads' ? 'bg-purple-500/10 border border-purple-500/20 text-purple-400' : 'hover:bg-mutedblue/50 text-lightblue hover:text-cream/90'}`}>
+          <button 
+            onClick={() => { setActiveTab('leads'); setIsSidebarOpen(false); }} 
+            className={`w-full flex items-center gap-3 px-5 py-3.5 rounded-xl font-medium transition-all group ${activeTab === 'leads' ? 'bg-purple-500/10 border border-purple-500/20 text-purple-400' : 'hover:bg-mutedblue/50 text-lightblue hover:text-cream/90'}`}
+          >
             <Users className={`w-5 h-5 transition-colors ${activeTab === 'leads' ? '' : 'group-hover:text-purple-400'}`} />
             Lead Management
           </button>
-          <button onClick={() => setActiveTab('directory')} className={`w-full flex items-center gap-3 px-5 py-3.5 rounded-xl font-medium transition-all group ${activeTab === 'directory' ? 'bg-emerald-500/10 border border-emerald-500/20 text-emerald-400' : 'hover:bg-mutedblue/50 text-lightblue hover:text-cream/90'}`}>
+          <button 
+            onClick={() => { setActiveTab('directory'); setIsSidebarOpen(false); }} 
+            className={`w-full flex items-center gap-3 px-5 py-3.5 rounded-xl font-medium transition-all group ${activeTab === 'directory' ? 'bg-emerald-500/10 border border-emerald-500/20 text-emerald-400' : 'hover:bg-mutedblue/50 text-lightblue hover:text-cream/90'}`}
+          >
             <Phone className={`w-5 h-5 transition-colors ${activeTab === 'directory' ? '' : 'group-hover:text-emerald-400'}`} />
             Customer Directory
           </button>
@@ -227,11 +248,11 @@ export default function AdminDashboard() {
       </aside>
 
       {/* Main Content */}
-      <main className="flex-1 overflow-y-auto">
+      <main className="flex-1 h-screen overflow-y-auto">
         {/* Topbar */}
         <header className="sticky top-0 z-20 bg-darknavy/80 backdrop-blur-lg border-b border-lightblue/10 px-8 py-5 flex justify-between items-center">
           <div className="flex items-center gap-4 md:hidden">
-            <button className="text-lightblue hover:text-cream transition-colors">
+            <button onClick={() => setIsSidebarOpen(true)} className="text-lightblue hover:text-cream transition-colors">
               <Menu className="w-6 h-6" />
             </button>
             <h1 className="text-xl font-bold bg-clip-text text-transparent bg-gradient-to-r from-lightblue to-mutedblue">AppointMate</h1>
