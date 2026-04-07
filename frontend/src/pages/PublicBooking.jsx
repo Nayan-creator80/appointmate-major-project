@@ -37,7 +37,7 @@ export default function PublicBooking() {
   };
 
   return (
-    <div className="relative min-h-screen bg-slate-950 flex items-center justify-center p-4 overflow-hidden font-sans">
+    <div className="relative min-h-screen bg-darknavy flex items-center justify-center p-4 overflow-hidden font-sans">
       
       {/* Animated Background Orbs */}
       <div className="absolute top-[-10%] left-[-10%] w-[40vw] h-[40vw] bg-indigo-600/30 rounded-full mix-blend-screen filter blur-[100px] animate-pulse"></div>
@@ -50,13 +50,13 @@ export default function PublicBooking() {
         className="relative z-10 w-full max-w-lg glass-card rounded-3xl p-8 sm:p-10"
       >
         <motion.div variants={itemVariants} className="text-center mb-8">
-          <div className="inline-flex items-center justify-center w-16 h-16 rounded-full bg-gradient-to-br from-indigo-500 to-purple-600 mb-4 shadow-lg shadow-indigo-500/30">
-            <Sparkles className="w-8 h-8 text-white" />
+          <div className="inline-flex items-center justify-center w-16 h-16 rounded-full bg-gradient-to-br from-mutedblue to-lightblue mb-4 shadow-lg shadow-lightblue/30">
+            <Sparkles className="w-8 h-8 text-cream" />
           </div>
           <h1 className="text-3xl font-extrabold text-transparent bg-clip-text bg-gradient-to-r from-white to-slate-400 tracking-tight">
             Book Appointment
           </h1>
-          <p className="text-slate-400 mt-2 text-sm">Experience premium service. Secure your spot today.</p>
+          <p className="text-lightblue mt-2 text-sm">Experience premium service. Secure your spot today.</p>
         </motion.div>
 
         <AnimatePresence mode="wait">
@@ -87,7 +87,7 @@ export default function PublicBooking() {
 
         <form onSubmit={handleSubmit(onSubmit)} className="space-y-5">
           <motion.div variants={itemVariants} className="relative">
-             <User className="absolute left-4 top-1/2 -translate-y-1/2 w-5 h-5 text-slate-400" />
+             <User className="absolute left-4 top-1/2 -translate-y-1/2 w-5 h-5 text-lightblue" />
             <input 
               {...register("name", { required: true })}
               type="text" 
@@ -98,7 +98,7 @@ export default function PublicBooking() {
 
           <motion.div variants={itemVariants} className="grid grid-cols-1 sm:grid-cols-2 gap-5">
             <div className="relative">
-              <Mail className="absolute left-4 top-1/2 -translate-y-1/2 w-5 h-5 text-slate-400" />
+              <Mail className="absolute left-4 top-1/2 -translate-y-1/2 w-5 h-5 text-lightblue" />
               <input 
                 {...register("email", { required: true })}
                 type="email" 
@@ -107,7 +107,7 @@ export default function PublicBooking() {
               />
             </div>
             <div className="relative">
-              <Phone className="absolute left-4 top-1/2 -translate-y-1/2 w-5 h-5 text-slate-400" />
+              <Phone className="absolute left-4 top-1/2 -translate-y-1/2 w-5 h-5 text-lightblue" />
               <input 
                 {...register("phone")}
                 type="tel" 
@@ -120,30 +120,30 @@ export default function PublicBooking() {
           <motion.div variants={itemVariants}>
             <select 
               {...register("service", { required: true })}
-              className="w-full px-4 py-3.5 rounded-xl glass-input appearance-none text-slate-300"
+              className="w-full px-4 py-3.5 rounded-xl glass-input appearance-none text-cream/80"
             >
-              <option value="" className="bg-slate-900 text-slate-400">Select Service Required...</option>
-              <option value="consultation" className="bg-slate-900 text-white">Initial Consultation</option>
-              <option value="followup" className="bg-slate-900 text-white">Follow-up Session</option>
-              <option value="coaching" className="bg-slate-900 text-white">1-on-1 Coaching</option>
+              <option value="" className="bg-darknavy text-lightblue">Select Service Required...</option>
+              <option value="consultation" className="bg-darknavy text-cream">Initial Consultation</option>
+              <option value="followup" className="bg-darknavy text-cream">Follow-up Session</option>
+              <option value="coaching" className="bg-darknavy text-cream">1-on-1 Coaching</option>
             </select>
           </motion.div>
 
           <motion.div variants={itemVariants} className="grid grid-cols-2 gap-5">
             <div className="relative">
-              <Calendar className="absolute left-4 top-1/2 -translate-y-1/2 w-5 h-5 text-slate-400" />
+              <Calendar className="absolute left-4 top-1/2 -translate-y-1/2 w-5 h-5 text-lightblue" />
               <input 
                 {...register("date", { required: true })}
                 type="date" 
-                className="w-full pl-12 pr-4 py-3.5 rounded-xl glass-input text-slate-300" 
+                className="w-full pl-12 pr-4 py-3.5 rounded-xl glass-input text-cream/80" 
               />
             </div>
             <div className="relative">
-              <Clock className="absolute left-4 top-1/2 -translate-y-1/2 w-5 h-5 text-slate-400" />
+              <Clock className="absolute left-4 top-1/2 -translate-y-1/2 w-5 h-5 text-lightblue" />
               <input 
                 {...register("time", { required: true })}
                 type="time" 
-                className="w-full pl-12 pr-4 py-3.5 rounded-xl glass-input text-slate-300" 
+                className="w-full pl-12 pr-4 py-3.5 rounded-xl glass-input text-cream/80" 
               />
             </div>
           </motion.div>
@@ -152,7 +152,7 @@ export default function PublicBooking() {
             <button 
               type="submit" 
               disabled={status === 'loading'}
-              className="group relative w-full flex justify-center py-4 px-4 border border-transparent rounded-xl text-sm font-bold text-white bg-indigo-600 hover:bg-indigo-500 overflow-hidden transition-all shadow-[0_0_20px_rgba(79,70,229,0.3)] hover:shadow-[0_0_30px_rgba(79,70,229,0.5)] disabled:opacity-70"
+              className="group relative w-full flex justify-center py-4 px-4 border border-transparent rounded-xl text-sm font-bold text-cream bg-indigo-600 hover:bg-indigo-500 overflow-hidden transition-all shadow-[0_0_20px_rgba(79,70,229,0.3)] hover:shadow-[0_0_30px_rgba(79,70,229,0.5)] disabled:opacity-70"
             >
               <div className="absolute inset-0 w-full h-full bg-gradient-to-r from-transparent via-white/10 to-transparent -translate-x-full group-hover:animate-[shimmer_1.5s_infinite]"></div>
               {status === 'loading' ? (
