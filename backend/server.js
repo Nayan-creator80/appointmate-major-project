@@ -22,15 +22,16 @@ const supabase = createClient(supabaseUrl, supabaseKey);
 app.use(cors());
 app.use(express.json());
 
+// Routes
+const router = express.Router();
+
 // Basic health check
-app.get('/api/health', (req, res) => {
+router.get('/health', (req, res) => {
   res.json({ status: 'ok', message: 'AppointMate API is running with Supabase' });
 });
 
-// Routes
-
 // Get all appointments
-app.get('/api/appointments', async (req, res) => {
+router.get('/appointments', async (req, res) => {
   const { data, error } = await supabase
     .from('appointments')
     .select('*')
@@ -43,7 +44,7 @@ app.get('/api/appointments', async (req, res) => {
 });
 
 // Create new appointment
-app.post('/api/appointments', async (req, res) => {
+router.post('/appointments', async (req, res) => {
   const { name, email, phone, service, date, time } = req.body;
 
   const { data, error } = await supabase
@@ -61,7 +62,7 @@ app.post('/api/appointments', async (req, res) => {
 });
 
 // Get all leads (using appointments table for now based on schema design)
-app.get('/api/leads', async (req, res) => {
+router.get('/leads', async (req, res) => {
   const { data, error } = await supabase
     .from('appointments')
     .select('*')
@@ -74,7 +75,7 @@ app.get('/api/leads', async (req, res) => {
 });
 
 // Admin Login Route
-app.post('/api/admin/login', (req, res) => {
+router.post('/admin/login', (req, res) => {
   const { username, password } = req.body;
   // Hardcoded credentials for project demo purposes
   if (username === 'creator' && password === '25Bcs80040') {
@@ -86,7 +87,7 @@ app.post('/api/admin/login', (req, res) => {
 });
 
 // Update appointment status
-app.patch('/api/appointments/:id', async (req, res) => {
+router.patch('/appointments/:id', async (req, res) => {
   const { id } = req.params;
   const { status } = req.body;
 
@@ -103,7 +104,7 @@ app.patch('/api/appointments/:id', async (req, res) => {
 });
 
 // Delete appointment
-app.delete('/api/appointments/:id', async (req, res) => {
+router.delete('/appointments/:id', async (req, res) => {
   const { id } = req.params;
 
   const { error } = await supabase
@@ -116,6 +117,10 @@ app.delete('/api/appointments/:id', async (req, res) => {
   }
   res.json({ message: 'Deleted successfully' });
 });
+
+// Mount router on both base and /api to resolve Vercel routing differences
+app.use('/api', router);
+app.use('/', router);
 
 // Server Config for Vercel or Local
 if (process.env.NODE_ENV !== 'production') {
