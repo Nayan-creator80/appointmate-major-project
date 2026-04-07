@@ -37,7 +37,7 @@ export default function PublicBooking() {
   };
 
   return (
-    <div className="relative min-h-screen bg-darknavy flex items-center justify-center p-4 overflow-hidden font-sans">
+    <div className="relative min-h-[100dvh] bg-darknavy flex items-center justify-center px-4 pt-24 pb-12 overflow-x-hidden overflow-y-auto font-sans">
       
       {/* Animated Background Orbs */}
       <div className="absolute top-[-10%] left-[-10%] w-[40vw] h-[40vw] bg-indigo-600/30 rounded-full mix-blend-screen filter blur-[100px] animate-pulse"></div>

@@ -39,17 +39,17 @@ export default function AdminLogin({ onLoginSuccess }) {
   };
 
   return (
-    <div className="relative min-h-screen bg-darknavy flex items-center justify-center p-4 overflow-hidden font-sans">
+    <div className="relative min-h-[100dvh] bg-darknavy flex p-4 overflow-x-hidden overflow-y-auto font-sans">
       
       {/* Animated Background Orbs */}
-      <div className="absolute top-1/4 left-1/4 w-[30vw] h-[30vw] bg-indigo-600/20 rounded-full mix-blend-screen filter blur-[100px] animate-pulse"></div>
-      <div className="absolute bottom-1/4 right-1/4 w-[30vw] h-[30vw] bg-fuchsia-600/10 rounded-full mix-blend-screen filter blur-[120px] animate-pulse" style={{ animationDelay: '2s' }}></div>
+      <div className="absolute top-1/4 left-1/4 w-[30vw] h-[30vw] bg-indigo-600/20 rounded-full mix-blend-screen filter blur-[100px] animate-pulse pointer-events-none"></div>
+      <div className="absolute bottom-1/4 right-1/4 w-[30vw] h-[30vw] bg-fuchsia-600/10 rounded-full mix-blend-screen filter blur-[120px] animate-pulse pointer-events-none" style={{ animationDelay: '2s' }}></div>
 
       <motion.div 
         initial={{ opacity: 0, y: 30 }}
         animate={{ opacity: 1, y: 0 }}
         transition={{ duration: 0.6 }}
-        className="relative z-10 w-full max-w-md glass-card rounded-3xl p-8 sm:p-10"
+        className="relative z-10 w-full max-w-md m-auto glass-card rounded-3xl p-8 sm:p-10"
       >
         <div className="text-center mb-8">
           <div className="inline-flex items-center justify-center w-16 h-16 rounded-2xl bg-gradient-to-br from-slate-800 to-slate-900 border border-lightblue/10 mb-4 shadow-xl">

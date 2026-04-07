@@ -1,5 +1,5 @@
 import React, { useState, useEffect } from 'react';
-import { Calendar, Users, Phone, Search, Bell, Menu, Activity, Plus, Clock, Mail, X } from 'lucide-react';
+import { Calendar, Users, Phone, Search, Bell, Menu, Activity, Plus, Clock, Mail, X, LogOut } from 'lucide-react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { Link } from 'react-router-dom';
 import axios from 'axios';
@@ -245,6 +245,20 @@ export default function AdminDashboard() {
             Customer Directory
           </button>
         </nav>
+
+        {/* Mobile Sign Out */}
+        <div className="p-4 relative z-10 md:hidden mt-auto border-t border-lightblue/10">
+          <button 
+            onClick={() => {
+              localStorage.removeItem('admin_token');
+              window.location.reload();
+            }}
+            className="w-full flex items-center justify-center gap-2 py-3 rounded-xl bg-red-500/10 text-red-400 font-medium hover:bg-red-500/20 border border-red-500/20 transition-all"
+          >
+            <LogOut className="w-5 h-5" />
+            Sign Out
+          </button>
+        </div>
       </aside>
 
       {/* Main Content */}
@@ -273,7 +287,7 @@ export default function AdminDashboard() {
                 localStorage.removeItem('admin_token');
                 window.location.reload();
               }}
-              className="text-xs font-semibold px-3 py-1.5 rounded-lg bg-mutedblue border border-lightblue/20 text-cream/80 hover:text-cream hover:bg-red-500/20 hover:border-red-500/20 transition-all opacity-80 hover:opacity-100"
+              className="hidden md:block text-xs font-semibold px-3 py-1.5 rounded-lg bg-mutedblue border border-lightblue/20 text-cream/80 hover:text-cream hover:bg-red-500/20 hover:border-red-500/20 transition-all opacity-80 hover:opacity-100"
             >
               Sign Out
             </button>
